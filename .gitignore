@@ -27,4 +27,5 @@ tools
 *.sw?
 
 .env
-package-lock.json.wrangler
+package-lock.json
+.wrangler
