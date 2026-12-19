@@ -27,42 +27,23 @@ Many of our tools, apps, entertainment, etc. is requested through our Discord co
 
 dogeub can be easily deployed as a web application. Use the commands below to run it for production, or for developing.
 
-> [!WARNING]
-> This project will **not work on Vercel**. dogeub runs a custom Node server while Vercel only supports serverless functions & does not allow persistent Node servers.
+#### Deploying to Cloudflare (no Node.js server):
 
-#### Production:
 ```bash
-git clone https://github.com/xorynix/dogeub.git
-cd dogeub
 npm i
-npm run build
-node server.js
+npm run deploy
 ```
+
+The Worker in `worker/` serves the built site, the `/wisp/` WebSocket tunnel (via Cloudflare TCP sockets), and the small proxy routes. Node is only needed at build time.
+
+Preview locally with `npm run cf:dev`.
 
 #### Development:
 
 ```bash
-git clone https://github.com/xorynix/dogeub.git
-cd dogeub
 npm i
 npm run dev
 ```
----
-
-#### Deploying with Docker:
-
-```bash
-docker run -d \
-  --name dogeub \
-  --restart unless-stopped \
-  -p 3000:3000 \
-  -e NODE_ENV=production \
-  -e PORT=3000 \
-  ghcr.io/xorynix/dogeub:latest
-```
-
-> [!NOTE]
-> If accessing over a network instead of localhost, you will need to provide a valid SSL certificate (e.g., using a reverse proxy like Nginx or Caddy). This is required for the built-in service worker to function properly.
 
 ---
 
